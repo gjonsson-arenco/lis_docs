@@ -1,0 +1,1 @@
+{"requestId":"9f1f5a34-6a02-4596-8e7a-bc7842201d1a","traceId":"29fae821-afc1-4354-9e5a-851d481759e1","broker":"sancor","brokerReferenceId":"SANCOR-CANCEL-139712951","brokerMetadata":{"name":"sancor","version":"1.0.0","environment":"test","capabilities":["eligibility","authorization","transaction","cancellation","priorAuthorization","memberToken"]},"cancelStatus":"approved"}

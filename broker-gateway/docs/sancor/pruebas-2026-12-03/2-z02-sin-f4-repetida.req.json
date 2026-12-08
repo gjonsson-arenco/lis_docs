@@ -1,0 +1,9 @@
+{
+  "requestId": "1960735a-47ef-4890-a04e-5722859fe866", "traceId": "289c79b2-215a-4c9a-af80-3bbdb37dc8c0", "idempotencyKey": "e57f520a-e4be-4d04-b148-fc0fe205432d",
+  "memberId": "121297/00", "payerCode": "sancor",
+  "memberVerificationToken": "9999",
+  "items": [ { "practiceCode": "660938", "quantity": 1, "description": "VITAMINA B 12" } ],
+  "amount": 0, "serviceDate": "2026-12-03",
+  "prescriber": { "licenseScope": "national", "licenseType": "M", "licenseNumber": "86359" },
+  "diagnosis": { "code": "Z71", "description": "Control de rutina", "nomenclature": "CIE-10" }
+}
