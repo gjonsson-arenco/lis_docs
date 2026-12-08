@@ -100,6 +100,25 @@ MEDIFE (Ariel López) aclaró que valida el prestador contra su padrón real aun
 
 Las muestras de esta ronda se mandaron al ticket el 24/11 (elegibilidad, 660475/3 y 420101/1, solicitud y respuesta por archivo).
 
+### Cierre (24/11/2026, 15:19)
+
+Traditum IA (ticket #68412) reenvió nuestras autorizaciones con el sitio productivo y la práctica como **NBU sin el `66`, rellena a 6 dígitos**: `660475` → `000475` (hemograma), `660412` → `000412` (glucemia), nomenclador 3. Con eso el circuito completo pasa desde nuestro adapter, aun con el sitio de prueba `TRIA00000001` y el CUIT de CEBAC:
+
+- Z01: `B000^OPERACION SATISFACTORIA`, plan PLATA.
+- Z02 con `000475^^3`: `B000^APROBADO`, transacción 45752731, `AUT-9` = 1, copago `0&$`. El texto de B000 en la autorización es "APROBADO", no "OPERACION SATISFACTORIA".
+- Z04 de la 45752731: `ZAU|45752731|45752733|B000^APROBADO` y al pie `B000^OPERACION SATISFACTORIA`. La anulación se hace con ZAU-2 = número a anular, PRD PS sin provincia y PID.
+
+Traditum confirmó además que las matrículas no se validan y que prescriptor y efector no son obligatorios: sus propias pruebas aprobadas no llevaban PRD PR ni PE. Y que para homologar y producción se usan los datos productivos (sitio TRIA00010685 y el CUIT de CEBAC); sólo el afiliado 30646117400000 es de prueba.
+
+**Consecuencia para el LIS**: el set de prácticas asociado a MED_O / MED_V tiene que llevar los códigos en el formato de MEDIFE (`000475`), no el NBU (`660475`). Alternativa pendiente de decidir: una conversión configurable en el adapter (quitar el `66` y rellenar a 6) para reutilizar el set NBU.
+
+### En el on-prem de CEBAC (25/11/2026)
+
+- Set `S_011 MEDIFE` (733 prácticas `000xxx` generadas desde el set por defecto, 1.111 mapeos) asignado a MED_O; nomenclador `N_1011 MEDIFE (NBU 2016)` con los precios del 438 sobre ese set, en el convenio de MED_O. Detalle en la bitácora de configuración de CEBAC.
+- Provider `TRADITUM_GATEWAY` (seeder) y MED_O con `valuation_provider_id` a él y `broker_payer_code` `medife`.
+- Gateway con el bloque `TRADITUM_*` en el `.env.prod`: **producción de Traditum** (`api.traditum.com`) con el sitio emisor de CEBAC del ticket #67232, prestador 30672372697 provincia N, nomenclador 3, transacciones habilitadas, sin token ni efector. Las credenciales no van a los repos.
+- Paciente de prueba en el LIS: DE PRUEBA ASOCIADO, DNI 9999999, MED_O 30646117400000. Elegibilidad verificada desde el gateway desplegado (B000, plan PLATA).
+
 ## Preguntas abiertas (a Marcelo / Traditum / MEDIFE)
 
 0. Datos de prueba vigentes en testing para el sitio de CEBAC: afiliado con plan cubierto por el prestador, y matrículas de prescriptor y efector válidas.
